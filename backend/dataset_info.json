@@ -1,0 +1,139 @@
+{
+  "dataset_info": {
+    "source": "NCBI ClinVar (Official Variant Summary)",
+    "version_date": "2026-08 Live NCBI Release",
+    "assembly": "GRCh38",
+    "total_records_ingested": 64000,
+    "records_used": 64000,
+    "records_removed_duplicates_or_invalid": 0,
+    "class_distribution": {
+      "Likely pathogenic": 16000,
+      "Benign": 16000,
+      "Likely benign": 16000,
+      "Pathogenic": 16000
+    }
+  },
+  "model_info": {
+    "algorithm": "HistGradientBoosting Classifier (XGBoost-style)",
+    "max_iter": 500,
+    "classes": [
+      "Benign",
+      "Likely benign",
+      "Likely pathogenic",
+      "Pathogenic"
+    ],
+    "features_used": [
+      "position",
+      "ref_len",
+      "alt_len",
+      "len_diff",
+      "ref_gc",
+      "alt_gc",
+      "gc_diff",
+      "is_snv",
+      "is_deletion",
+      "is_insertion",
+      "gene_count",
+      "is_essential_splice",
+      "is_intronic",
+      "is_5utr",
+      "is_3utr",
+      "is_coding",
+      "is_synonymous",
+      "is_nonsense_frameshift",
+      "is_missense",
+      "is_duplication",
+      "is_deletion_type",
+      "is_insertion_type",
+      "is_cistron_cpg",
+      "chromosome",
+      "type",
+      "is_transition",
+      "gene"
+    ],
+    "train_size": 51200,
+    "test_size": 12800,
+    "metrics": {
+      "accuracy": 0.6343,
+      "precision_weighted": 0.6364,
+      "recall_weighted": 0.6343,
+      "f1_weighted": 0.6344,
+      "precision_macro": 0.6364,
+      "recall_macro": 0.6343,
+      "f1_macro": 0.6344
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Benign",
+        "Likely benign",
+        "Likely pathogenic",
+        "Pathogenic"
+      ],
+      "matrix": [
+        [
+          2153,
+          721,
+          202,
+          124
+        ],
+        [
+          941,
+          2053,
+          133,
+          73
+        ],
+        [
+          152,
+          65,
+          1787,
+          1196
+        ],
+        [
+          88,
+          38,
+          948,
+          2126
+        ]
+      ]
+    },
+    "classification_report": {
+      "Benign": {
+        "precision": 0.6457708458308339,
+        "recall": 0.6728125,
+        "f1-score": 0.6590143862871135,
+        "support": 3200.0
+      },
+      "Likely benign": {
+        "precision": 0.713590545707334,
+        "recall": 0.6415625,
+        "f1-score": 0.6756623333881849,
+        "support": 3200.0
+      },
+      "Likely pathogenic": {
+        "precision": 0.5820846905537459,
+        "recall": 0.5584375,
+        "f1-score": 0.5700159489633174,
+        "support": 3200.0
+      },
+      "Pathogenic": {
+        "precision": 0.6041489059391872,
+        "recall": 0.664375,
+        "f1-score": 0.6328322667063551,
+        "support": 3200.0
+      },
+      "accuracy": 0.634296875,
+      "macro avg": {
+        "precision": 0.6363987470077752,
+        "recall": 0.6342968750000001,
+        "f1-score": 0.6343812338362427,
+        "support": 12800.0
+      },
+      "weighted avg": {
+        "precision": 0.6363987470077752,
+        "recall": 0.634296875,
+        "f1-score": 0.6343812338362427,
+        "support": 12800.0
+      }
+    }
+  }
+}
